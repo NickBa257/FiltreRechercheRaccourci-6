@@ -1,0 +1,25 @@
+<!-- custom-pipes.component.html -->
+<div class="container">
+  <h1>🔎 Filtre et raccourcis</h1>
+
+  <div class="search-box">
+    <input
+      [(ngModel)]="recherche"
+      type="text"
+      [placeholder]="'Rechercher un élément' | truncate: 20"
+    />
+  </div>
+
+  <div class="results">
+    <h3>Nom de fruits trouvés :</h3>
+    <div class="result-item" *ngFor="let item of list | filter: recherche">
+      <p class="truncated">
+        {{ item }}
+      </p>
+    </div>
+
+    <div class="empty-results" *ngIf="(list | filter: recherche).length === 0">
+      Aucun résultat trouvé
+    </div>
+  </div>
+</div>
